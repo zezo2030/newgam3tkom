@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(echo '{\"workspace\":{\"current_dir\":\"C:\\\\\\\\Users\\\\\\\\zezo\\\\\\\\Desktop\\\\\\\\work\\\\\\\\newgam3tkom\"},\"cwd\":\"C:\\\\\\\\Users\\\\\\\\zezo\\\\\\\\Desktop\\\\\\\\work\\\\\\\\newgam3tkom\",\"model\":{\"display_name\":\"Opus 4.7\",\"id\":\"claude-opus-4-7\"},\"context_window\":{\"used_percentage\":12,\"remaining_percentage\":88}}')",
+      "Bash(powershell -NoProfile -File C:\\\\\\\\Users\\\\\\\\zezo\\\\\\\\.claude\\\\\\\\statusline.ps1)",
+      "Bash(echo \"[EXIT=$?]\")",
+      "Bash(claude --version)"
+    ]
+  }
+}
