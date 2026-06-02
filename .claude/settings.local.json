@@ -4,7 +4,21 @@
       "Bash(echo '{\"workspace\":{\"current_dir\":\"C:\\\\\\\\Users\\\\\\\\zezo\\\\\\\\Desktop\\\\\\\\work\\\\\\\\newgam3tkom\"},\"cwd\":\"C:\\\\\\\\Users\\\\\\\\zezo\\\\\\\\Desktop\\\\\\\\work\\\\\\\\newgam3tkom\",\"model\":{\"display_name\":\"Opus 4.7\",\"id\":\"claude-opus-4-7\"},\"context_window\":{\"used_percentage\":12,\"remaining_percentage\":88}}')",
       "Bash(powershell -NoProfile -File C:\\\\\\\\Users\\\\\\\\zezo\\\\\\\\.claude\\\\\\\\statusline.ps1)",
       "Bash(echo \"[EXIT=$?]\")",
-      "Bash(claude --version)"
+      "Bash(claude --version)",
+      "PowerShell(.specify\\\\extensions\\\\git\\\\scripts\\\\powershell\\\\create-new-feature.ps1 -Json -ShortName \"jamatkom-platform\" \"Build backend, admin dashboard, and public website for the Jamatkom quiz platform using PHP Laravel and MySQL\")",
+      "PowerShell(.specify\\\\scripts\\\\powershell\\\\check-prerequisites.ps1 -Json -PathsOnly)",
+      "PowerShell(.specify\\\\scripts\\\\powershell\\\\setup-plan.ps1 -Json)",
+      "PowerShell(.specify\\\\scripts\\\\powershell\\\\update-agent-context.ps1 -AgentType claude)",
+      "PowerShell(.specify\\\\scripts\\\\powershell\\\\check-prerequisites.ps1 -Json)",
+      "PowerShell(.specify\\\\scripts\\\\powershell\\\\check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)",
+      "Bash(php --version)",
+      "Bash(composer --version)",
+      "Bash(powershell.exe *)",
+      "Bash(.specify/extensions/git/scripts/powershell/auto-commit.ps1 after_implement)",
+      "Bash(bash .specify/extensions/git/scripts/bash/auto-commit.sh after_implement)",
+      "Bash(npm run *)",
+      "Bash(node *)",
+      "Bash(powershell -Command '$content = \\(Get-Content index.html -Raw\\); if \\($content -match \"const\\\\s+dynamicRoutes\\\\s*=\\\\s*\\(\\\\{.+?\\\\}\\);\"\\) { $json = $matches[1]; $json | Out-File -Encoding UTF8 routes.json; Get-Content routes.json }')"
     ]
   }
 }

@@ -1,0 +1,25 @@
+{
+  "id": "1cf9f7f1",
+  "phase": "agent_error",
+  "pageUrl": "/path/challenges/39",
+  "sourceFile": null,
+  "expectedVariants": 2,
+  "arrivedVariants": 0,
+  "visibleVariant": 0,
+  "paramValues": {},
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 1,
+  "activeOwner": "0553ca56",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [
+    {
+      "error": "agent_error",
+      "message": "اخترت الصفحة كاملة (.site). للمسات البهجة اختر عنصرًا محددًا: بطاقة لعبة، الهيرو، شارة النقاط، أو شعار جمعتكم."
+    }
+  ],
+  "updatedAt": "2026-05-31T23:06:40.243Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "5706e1cb",
+  "phase": "agent_error",
+  "pageUrl": "/",
+  "sourceFile": null,
+  "expectedVariants": 4,
+  "arrivedVariants": 0,
+  "visibleVariant": 0,
+  "paramValues": {},
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 1,
+  "activeOwner": "2b0facfd",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [
+    {
+      "error": "agent_error",
+      "message": "The whole-page wrapper (.site) is too broad. Pick one section (the hero, a path card, or the CTA) and I'll overdrive that."
+    }
+  ],
+  "updatedAt": "2026-05-31T21:30:16.738Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "55144342",
+  "phase": "agent_error",
+  "pageUrl": "/",
+  "sourceFile": null,
+  "expectedVariants": 4,
+  "arrivedVariants": 0,
+  "visibleVariant": 0,
+  "paramValues": {},
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 2,
+  "activeOwner": "2b0facfd",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [
+    {
+      "error": "agent_error",
+      "message": "Whole-page .site lives in the shared layout — can't safely variant it. Pick a single section, or tell me the page-wide effect in words and I'll apply it directly."
+    }
+  ],
+  "updatedAt": "2026-05-31T21:42:58.026Z"
+}

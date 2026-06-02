@@ -1,0 +1,23 @@
+{
+  "id": "b185187b",
+  "phase": "cycling",
+  "pageUrl": "/",
+  "sourceFile": "resources/views/home.blade.php",
+  "expectedVariants": 3,
+  "arrivedVariants": 3,
+  "visibleVariant": 3,
+  "paramValues": {
+    "lift": 0.5,
+    "sheen": true
+  },
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 4,
+  "activeOwner": "b76aaa5f",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [],
+  "updatedAt": "2026-05-31T20:50:59.123Z"
+}

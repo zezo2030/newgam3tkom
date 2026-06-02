@@ -1,0 +1,40 @@
+{
+  "id": "3ed5a571",
+  "phase": "agent_error",
+  "pageUrl": "/path/games",
+  "sourceFile": "resources/views/path.blade.php",
+  "expectedVariants": 4,
+  "arrivedVariants": 4,
+  "visibleVariant": 1,
+  "paramValues": {
+    "density": "comfortable",
+    "dividers": true
+  },
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 9,
+  "activeOwner": "b8831957",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [
+    {
+      "error": "agent_error",
+      "message": "Session markers not found for id: 3ed5a571"
+    },
+    {
+      "error": "stale_checkpoint_ignored",
+      "revision": 1
+    },
+    {
+      "error": "stale_checkpoint_ignored",
+      "revision": 2
+    },
+    {
+      "error": "agent_error",
+      "message": "Session markers not found for id: 3ed5a571"
+    }
+  ],
+  "updatedAt": "2026-05-31T22:57:02.261Z"
+}

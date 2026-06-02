@@ -1,0 +1,22 @@
+{
+  "id": "01208cba",
+  "phase": "variants_ready",
+  "pageUrl": "/",
+  "sourceFile": "resources/views/home.blade.php",
+  "expectedVariants": 2,
+  "arrivedVariants": 2,
+  "visibleVariant": 1,
+  "paramValues": {
+    "depth": 1
+  },
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 3,
+  "activeOwner": "9a976641",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [],
+  "updatedAt": "2026-05-31T21:06:45.810Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "a30f815f",
+  "phase": "agent_error",
+  "pageUrl": "/",
+  "sourceFile": null,
+  "expectedVariants": 3,
+  "arrivedVariants": 0,
+  "visibleVariant": 0,
+  "paramValues": {},
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 1,
+  "activeOwner": "c3fdab8e",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [
+    {
+      "error": "agent_error",
+      "message": "Applying a site-wide enhancement (scroll-reveal entrance) directly in the source instead — watch the page reload."
+    }
+  ],
+  "updatedAt": "2026-05-31T21:46:51.268Z"
+}

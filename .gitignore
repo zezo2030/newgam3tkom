@@ -1,0 +1,57 @@
+# Laravel application
+/vendor/
+/node_modules/
+
+# Environment
+/.env
+/.env.backup
+/.env.production
+
+# Build output
+/public/build/
+/public/hot
+/public/storage
+
+# Storage (keep directory, not contents)
+/storage/*.key
+/storage/app/public/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*
+!/storage/app/public/.gitkeep
+!/storage/framework/cache/.gitkeep
+!/storage/framework/sessions/.gitkeep
+!/storage/framework/testing/.gitkeep
+!/storage/framework/views/.gitkeep
+!/storage/logs/.gitkeep
+
+# Bootstrap cache
+/bootstrap/cache/*.php
+
+# Composer
+/auth.json
+
+# NPM
+npm-debug.log
+yarn-error.log
+
+# IDEs
+/.idea
+/.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# PHP
+*.log
+*.cache
+
+# Testing
+/.phpunit.cache
+/coverage/

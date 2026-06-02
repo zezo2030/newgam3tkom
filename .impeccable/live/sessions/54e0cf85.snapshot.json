@@ -1,0 +1,28 @@
+{
+  "id": "54e0cf85",
+  "phase": "agent_error",
+  "pageUrl": "/",
+  "sourceFile": null,
+  "expectedVariants": 2,
+  "arrivedVariants": 0,
+  "visibleVariant": 0,
+  "paramValues": {
+    "divider": true,
+    "density": "cozy"
+  },
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 11,
+  "activeOwner": "e337b6a5",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [
+    {
+      "error": "agent_error",
+      "message": "Removed the trust section directly in the source as requested."
+    }
+  ],
+  "updatedAt": "2026-05-31T21:00:44.889Z"
+}

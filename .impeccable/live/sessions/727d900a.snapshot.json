@@ -1,0 +1,29 @@
+{
+  "id": "727d900a",
+  "phase": "agent_error",
+  "pageUrl": "/path/games",
+  "sourceFile": "resources/views/path.blade.php",
+  "expectedVariants": 3,
+  "arrivedVariants": 3,
+  "visibleVariant": 1,
+  "paramValues": {
+    "tile": "standard",
+    "board": true,
+    "track": true
+  },
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 7,
+  "activeOwner": "312961a8",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [
+    {
+      "error": "agent_error",
+      "message": "Session markers not found for id: 727d900a"
+    }
+  ],
+  "updatedAt": "2026-05-31T23:01:43.281Z"
+}

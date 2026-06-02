@@ -1,0 +1,28 @@
+{
+  "id": "673d09b0",
+  "phase": "agent_error",
+  "pageUrl": "/",
+  "sourceFile": "resources/views/home.blade.php",
+  "expectedVariants": 3,
+  "arrivedVariants": 3,
+  "visibleVariant": 3,
+  "paramValues": {
+    "feature-height": 0.5,
+    "chips": "3"
+  },
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 11,
+  "activeOwner": "da5a00c2",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [
+    {
+      "error": "agent_error",
+      "message": "Session markers not found for id: 673d09b0"
+    }
+  ],
+  "updatedAt": "2026-05-31T20:32:39.347Z"
+}

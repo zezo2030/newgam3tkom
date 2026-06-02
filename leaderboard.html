@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="wmwonZAa2PjX0HtWod2ZMd3Op9dEF7IH38JVPdjc">
+    <title>لوحة الصدارة | جمعتكم — مسابقات وتحديات</title>
+    <script type="module" src="http://[::1]:5173/@vite/client" data-navigate-track="reload"></script><link rel="stylesheet" href="http://[::1]:5173/resources/css/app.css" data-navigate-track="reload" /><script type="module" src="http://[::1]:5173/resources/js/app.js" data-navigate-track="reload"></script>    <style>
+/* ══════════════════════════════════════
+   Leaderboard v2 — Arena Scoreboard
+   ══════════════════════════════════════ */
+.lb2 {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 18px 64px;
+}
+
+/* ── Banner ── */
+.lb2-banner {
+    position: relative;
+    margin: 0 -18px 28px;
+    padding: 36px 28px 32px;
+    background: linear-gradient(135deg, #1a1040 0%, #2d1b8e 45%, #1877ff 100%);
+    border-radius: 0 0 28px 28px;
+    overflow: hidden;
+    color: #f0eeff;
+}
+.lb2-banner-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 209, 59, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 10% 80%, rgba(20, 200, 255, 0.12) 0%, transparent 35%),
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 18px,
+            rgba(255, 255, 255, 0.025) 18px,
+            rgba(255, 255, 255, 0.025) 19px
+        );
+    pointer-events: none;
+}
+.lb2-banner-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+.lb2-eyebrow {
+    margin: 0 0 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    opacity: 0.75;
+    letter-spacing: 0.02em;
+}
+.lb2-title {
+    margin: 0 0 8px;
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+.lb2-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    opacity: 0.7;
+    max-width: 380px;
+    line-height: 1.55;
+}
+.lb2-banner-chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.lb2-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    min-width: 80px;
+}
+.lb2-chip--accent {
+    background: rgba(255, 209, 59, 0.15);
+    border-color: rgba(255, 209, 59, 0.35);
+}
+.lb2-chip-num {
+    font-size: 1.4rem;
+    font-weight: 900;
+    line-height: 1;
+}
+.lb2-chip--accent .lb2-chip-num { color: #ffd13b; }
+.lb2-chip-lbl {
+    font-size: 0.7rem;
+    font-weight: 700;
+    opacity: 0.65;
+    margin-top: 4px;
+}
+
+/* ── Champions grid ── */
+.lb2-champions {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    grid-template-rows: auto auto;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+.lb2-champ {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 28px rgba(48, 55, 120, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.lb2-champ:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(48, 55, 120, 0.12);
+}
+.lb2-champ--1 {
+    grid-row: 1 / 3;
+    border-color: rgba(255, 209, 59, 0.5);
+    background: linear-gradient(160deg, #fffdf5 0%, #fff 60%);
+}
+.lb2-champ--2 { border-color: rgba(167, 170, 189, 0.45); }
+.lb2-champ--3 { border-color: rgba(216, 139, 56, 0.4); }
+
+.lb2-champ-rank {
+    position: absolute;
+    top: 12px;
+    inset-inline-start: 16px;
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.07;
+    pointer-events: none;
+    letter-spacing: -0.04em;
+}
+.lb2-champ--1 .lb2-champ-rank { font-size: 4.5rem; opacity: 0.06; color: #ff9e13; }
+
+.lb2-champ-body {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 20px 14px;
+}
+.lb2-champ--1 .lb2-champ-body {
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 24px 18px;
+    gap: 14px;
+}
+.lb2-champ-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(111, 53, 255, 0.22);
+}
+.lb2-champ--1 .lb2-champ-avatar {
+    width: 80px;
+    height: 80px;
+    box-shadow: 0 8px 24px rgba(255, 158, 19, 0.28);
+}
+.lb2-champ-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lb2-champ-avatar > span { font-size: 1.3rem; font-weight: 900; color: #fff; }
+.lb2-champ--1 .lb2-champ-avatar > span { font-size: 2rem; }
+
+.lb2-champ-info { min-width: 0; }
+.lb2-champ-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+.lb2-champ-name {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.lb2-champ--1 .lb2-champ-name { font-size: 1.15rem; }
+.lb2-champ-score {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #5529ee;
+}
+.lb2-champ--1 .lb2-champ-score { font-size: 1.35rem; }
+.lb2-champ-score span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.lb2-champ-bar {
+    height: 4px;
+    background: #f0f2fa;
+}
+.lb2-champ-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 0 2px 2px 0;
+    transition: width 0.6s ease;
+}
+.lb2-champ--1 .lb2-champ-bar span { background: linear-gradient(90deg, #ffd13b, #ff9e13); }
+.lb2-champ--2 .lb2-champ-bar span { background: linear-gradient(90deg, #c8cad8, #a7aabd); }
+.lb2-champ--3 .lb2-champ-bar span { background: linear-gradient(90deg, #e8a84e, #d88b38); }
+
+/* ── Board / table ── */
+.lb2-board {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(48, 55, 120, 0.06);
+    margin-bottom: 28px;
+}
+.lb2-board-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    background: #f8f9ff;
+    border-bottom: 1px solid var(--line);
+}
+.lb2-board-head h2 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 900;
+}
+.lb2-board-meta {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--muted);
+}
+.lb2-board-note {
+    padding: 28px;
+    text-align: center;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Table partial overrides (v2) */
+.lb2 .leaderboard-table { display: block; }
+
+.lb2 .lb-table-head,
+.lb2 .lb-row {
+    display: grid;
+    grid-template-columns: 52px 1fr 100px 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 0 22px;
+}
+.lb2 .lb-table-head {
+    height: 40px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--line);
+}
+.lb2 .lb-row {
+    height: 58px;
+    border-bottom: 1px solid #f0f2fa;
+    transition: background 0.12s;
+}
+.lb2 .lb-row:last-child { border-bottom: none; }
+.lb2 .lb-row:hover { background: #fafbff; }
+.lb2 .lb-row--you {
+    background: linear-gradient(90deg, rgba(111, 53, 255, 0.05), rgba(24, 119, 255, 0.03));
+    border-inline-start: 3px solid #5529ee;
+    padding-inline-start: 19px;
+}
+
+.lb2 .lb-rank {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    font-weight: 900;
+    background: #f0f2fa;
+    color: var(--muted);
+}
+.lb2 .lb-row--you .lb-rank {
+    background: #5529ee;
+    color: #fff;
+}
+
+.lb2 .lb-player-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+.lb2 .lb-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+.lb2 .lb-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lb2 .lb-avatar-init { font-size: 0.9rem; font-weight: 900; color: #fff; }
+
+.lb2 .lb-name {
+    font-weight: 800;
+    font-size: 0.88rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.lb2 .lb-you-tag {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #5529ee;
+    margin-top: 1px;
+}
+
+.lb2 .lb-points {
+    font-weight: 900;
+    font-size: 0.9rem;
+    color: var(--ink);
+    text-align: center;
+}
+
+.lb2 .lb-bar-cell { min-width: 0; }
+.lb2 .lb-bar {
+    height: 6px;
+    background: #eef1fa;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.lb2 .lb-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #6f35ff, #1877ff);
+    transition: width 0.5s ease;
+}
+.lb2 .lb-row--you .lb-bar span {
+    background: linear-gradient(90deg, #5529ee, #14c8ff);
+}
+
+.lb2 .lb-empty {
+    padding: 48px 24px;
+    text-align: center;
+}
+.lb2 .lb-empty-icon { font-size: 2.5rem; margin-bottom: 10px; opacity: 0.5; }
+.lb2 .lb-empty p { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; }
+.lb2 .lb-empty-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.88rem;
+    text-decoration: none;
+}
+
+/* ── Activity feed (horizontal) ── */
+.lb2-feed {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 0 18px 18px;
+    box-shadow: 0 8px 28px rgba(48, 55, 120, 0.06);
+}
+.lb2-feed-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px 14px;
+}
+.lb2-feed-head h2 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 900;
+}
+.lb2-feed-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #19c76f;
+    animation: lb2-blink 1.8s infinite;
+}
+@keyframes lb2-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+.lb2-feed-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+.lb2-feed-track::-webkit-scrollbar { height: 4px; }
+.lb2-feed-track::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.lb2-feed-card {
+    flex: 0 0 220px;
+    scroll-snap-align: start;
+    display: flex;
+    gap: 10px;
+    padding: 14px;
+    background: #f8f9ff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: border-color 0.15s;
+}
+.lb2-feed-card:hover { border-color: rgba(111, 53, 255, 0.25); }
+.lb2-feed-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+.lb2-feed-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lb2-feed-avatar > span { font-size: 0.85rem; font-weight: 900; color: #fff; }
+.lb2-feed-body { min-width: 0; }
+.lb2-feed-body p {
+    margin: 0 0 3px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+.lb2-feed-body strong { font-weight: 900; }
+.lb2-feed-body time {
+    font-size: 0.68rem;
+    color: var(--muted);
+    font-weight: 700;
+}
+.lb2-feed-empty {
+    padding: 12px 6px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+/* ── Responsive ── */
+@media (max-width: 680px) {
+    .lb2-banner { padding: 28px 20px 24px; border-radius: 0 0 22px 22px; }
+    .lb2-banner-inner { flex-direction: column; align-items: flex-start; }
+    .lb2-champions {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+    .lb2-champ--1 { grid-row: auto; }
+    .lb2 .lb-table-head { display: none; }
+    .lb2 .lb-row {
+        grid-template-columns: 40px 1fr auto;
+        grid-template-rows: auto auto;
+        height: auto;
+        padding: 14px 16px;
+        gap: 8px 10px;
+    }
+    .lb2 .lb-bar-cell {
+        grid-column: 2 / 4;
+    }
+    .lb2 .lb-points { text-align: end; }
+    .lb2-feed-card { flex: 0 0 190px; }
+}
+</style>
+</head>
+<body>
+    <div class="site">
+        
+        <header class="topbar" role="banner">
+    <div class="topbar-inner">
+
+        <a class="brand" href="http://127.0.0.1:8765" aria-label="جمعتكم — الرئيسية">
+            <span class="brand-mark" aria-hidden="true">🎯</span>
+            <span class="brand-copy">
+                <span class="brand-title">جمعتكم</span>
+                <span class="brand-tag">مسابقات وتحديات</span>
+            </span>
+        </a>
+
+        <div class="nav-shell">
+            <nav class="nav" aria-label="التنقل الرئيسي">
+                <a href="http://127.0.0.1:8765"
+                   class=""
+                   >الرئيسية</a>
+
+                
+                <a href="http://127.0.0.1:8765/leaderboard"
+                   class="active"
+                    aria-current="page" >الصدارة</a>
+            </nav>
+        </div>
+
+        <div class="top-actions">
+                            <a href="http://127.0.0.1:8765/login" class="login-btn">دخول</a>
+                <a href="http://127.0.0.1:8765/signup" class="signup-btn">حساب جديد</a>
+                    </div>
+
+    </div>
+</header>
+
+        
+        <main id="main-content" role="main">
+            
+<div class="lb2">
+
+    
+    <section class="lb2-banner" aria-labelledby="lb2-title">
+        <div class="lb2-banner-inner">
+            <div class="lb2-banner-copy">
+                <p class="lb2-eyebrow">🏆 مسابقة جمعتكم</p>
+                <h1 id="lb2-title" class="lb2-title">لوحة الصدارة</h1>
+                <p class="lb2-desc">تنافس مع العائلة والأصدقاء — كل نقطة تقرّبك من القمة</p>
+            </div>
+            <div class="lb2-banner-chips" role="list">
+                <div class="lb2-chip" role="listitem">
+                    <span class="lb2-chip-num">2</span>
+                    <span class="lb2-chip-lbl">لاعب نشط</span>
+                </div>
+                <div class="lb2-chip" role="listitem">
+                    <span class="lb2-chip-num">140</span>
+                    <span class="lb2-chip-lbl">نقطة</span>
+                </div>
+                            </div>
+        </div>
+        <div class="lb2-banner-pattern" aria-hidden="true"></div>
+    </section>
+
+    
+            <section class="lb2-champions" aria-label="أبطال الصدارة">
+                            <article class="lb2-champ lb2-champ--1"
+                         aria-label="المرتبة 1: zezo saad">
+                    <div class="lb2-champ-rank" aria-hidden="true">
+                         01
+                                            </div>
+                    <div class="lb2-champ-body">
+                        <div class="lb2-champ-avatar">
+                                                            <span>z</span>
+                                                    </div>
+                        <div class="lb2-champ-info">
+                            <span class="lb2-champ-label">
+                                 👑 البطل
+                                                            </span>
+                            <h2 class="lb2-champ-name">zezo saad</h2>
+                            <p class="lb2-champ-score">140 <span>نقطة</span></p>
+                        </div>
+                    </div>
+                    <div class="lb2-champ-bar" aria-hidden="true">
+                        <span style="width: 100%"></span>
+                    </div>
+                </article>
+                            <article class="lb2-champ lb2-champ--2"
+                         aria-label="المرتبة 2: مدير النظام">
+                    <div class="lb2-champ-rank" aria-hidden="true">
+                         02
+                                            </div>
+                    <div class="lb2-champ-body">
+                        <div class="lb2-champ-avatar">
+                                                            <span>م</span>
+                                                    </div>
+                        <div class="lb2-champ-info">
+                            <span class="lb2-champ-label">
+                                 🥈 الوصيف
+                                                            </span>
+                            <h2 class="lb2-champ-name">مدير النظام</h2>
+                            <p class="lb2-champ-score">0 <span>نقطة</span></p>
+                        </div>
+                    </div>
+                    <div class="lb2-champ-bar" aria-hidden="true">
+                        <span style="width: 0%"></span>
+                    </div>
+                </article>
+                    </section>
+    
+    
+    <section class="lb2-board" aria-labelledby="lb2-board-title">
+        <header class="lb2-board-head">
+            <h2 id="lb2-board-title">جدول الترتيب</h2>
+            <span class="lb2-board-meta">2 لاعب</span>
+        </header>
+
+                    <p class="lb2-board-note">جميع اللاعبين في قائمة الأبطال ✨</p>
+            </section>
+
+    
+    <section class="lb2-feed" aria-labelledby="lb2-feed-title">
+        <header class="lb2-feed-head">
+            <span class="lb2-feed-dot" aria-hidden="true"></span>
+            <h2 id="lb2-feed-title">آخر النشاط</h2>
+        </header>
+        <div class="lb2-feed-track">
+                            <article class="lb2-feed-card">
+                    <div class="lb2-feed-avatar" aria-hidden="true">
+                                                    <span>z</span>
+                                            </div>
+                    <div class="lb2-feed-body">
+                        <p><strong>zezo saad</strong> أكمل أكمل الآية</p>
+                        <time datetime="2026-05-20T22:22:22+00:00">منذ 6 أيام</time>
+                    </div>
+                </article>
+                            <article class="lb2-feed-card">
+                    <div class="lb2-feed-avatar" aria-hidden="true">
+                                                    <span>z</span>
+                                            </div>
+                    <div class="lb2-feed-body">
+                        <p><strong>zezo saad</strong> أكمل تحدي مباشر</p>
+                        <time datetime="2026-05-20T20:56:02+00:00">منذ 6 أيام</time>
+                    </div>
+                </article>
+                            <article class="lb2-feed-card">
+                    <div class="lb2-feed-avatar" aria-hidden="true">
+                                                    <span>z</span>
+                                            </div>
+                    <div class="lb2-feed-body">
+                        <p><strong>zezo saad</strong> أكمل لغز الدقيقة</p>
+                        <time datetime="2026-05-19T23:34:30+00:00">منذ أسبوع</time>
+                    </div>
+                </article>
+                    </div>
+    </section>
+
+</div>
+        </main>
+
+        
+            </div>
+
+    </body>
+</html>

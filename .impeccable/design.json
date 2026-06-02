@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-05-31T00:00:00Z",
+  "title": "Design System: جمعتكم (Jamatkom)",
+  "extensions": {
+    "colorMeta": {
+      "emerald-signature": { "role": "primary", "displayName": "Emerald Signature", "canonical": "#0B6B53", "tonalRamp": ["#021510", "#042D24", "#064a3a", "#0B6B53", "#2d9f6f", "#52d995", "#92e8bb", "#d9f6e6"] },
+      "saffron-amber": { "role": "secondary", "displayName": "Light Emerald", "canonical": "#2d9f6f", "tonalRamp": ["#021510", "#042D24", "#064a3a", "#0B6B53", "#2d9f6f", "#52d995", "#92e8bb", "#d9f6e6"] },
+      "play-purple": { "role": "tertiary", "displayName": "Play Purple", "canonical": "#6f35ff", "tonalRamp": ["#150a33", "#27135e", "#3d1f8f", "#572ac6", "#6f35ff", "#9468ff", "#b89bff", "#e2d6ff"] },
+      "electric-blue": { "role": "tertiary", "displayName": "Electric Blue", "canonical": "#1877ff", "tonalRamp": ["#06182f", "#0a2c5c", "#0f4189", "#135fbf", "#1877ff", "#5598ff", "#92bdff", "#d6e6ff"] },
+      "sky-cyan": { "role": "tertiary", "displayName": "Sky Cyan", "canonical": "#14c8ff", "tonalRamp": ["#042733", "#074a5c", "#0a6d89", "#0f9ec6", "#14c8ff", "#5cdaff", "#9be8ff", "#d9f6ff"] },
+      "festive-pink": { "role": "tertiary", "displayName": "Festive Pink", "canonical": "#ff3e7f", "tonalRamp": ["#330a1c", "#5c1233", "#891d4d", "#c62a6b", "#ff3e7f", "#ff709f", "#ffa6c1", "#ffe0eb"] },
+      "sunray-gold": { "role": "accent", "displayName": "Sunray Gold", "canonical": "#ffd13b", "tonalRamp": ["#3a2e06", "#6b540b", "#9c7a12", "#cfa320", "#ffd13b", "#ffdf73", "#ffeaa6", "#fff6d9"] },
+      "mint-green": { "role": "tertiary", "displayName": "Mint Green", "canonical": "#19c76f", "tonalRamp": ["#052917", "#08492a", "#0b6b3d", "#119a57", "#19c76f", "#52d995", "#92e8bb", "#d9f6e6"] },
+      "ink-navy": { "role": "neutral", "displayName": "Ink Navy", "canonical": "#10173d", "tonalRamp": ["#10173d", "#1e2654", "#2e386f", "#4a5590", "#66708c", "#9aa1b8", "#c4c9d8", "#e7ebf6"] },
+      "slate-muted": { "role": "neutral", "displayName": "Slate Muted", "canonical": "#66708c", "tonalRamp": ["#161a26", "#262c3e", "#3a4258", "#4f5872", "#66708c", "#8d96ab", "#b6bdca", "#e3e6ee"] },
+      "mist-bg": { "role": "neutral", "displayName": "Mist Background", "canonical": "#f5faf7", "tonalRamp": ["#1b1d2b", "#33374a", "#4f546c", "#7a8099", "#a8adc4", "#cdd1e2", "#e7ebf6", "#f5faf7"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#e7ebf6", "tonalRamp": ["#2a2d3a", "#444a5e", "#626981", "#8990a6", "#aeb4c8", "#cdd2e0", "#e7ebf6", "#f6f8fc"] },
+      "deep-forest": { "role": "neutral", "displayName": "Deep Forest", "canonical": "#042D24", "tonalRamp": ["#021510", "#042D24", "#064a3a", "#0B6B53", "#2d9f6f", "#52d995", "#92e8bb", "#d9f6e6"] },
+      "surface-white": { "role": "neutral", "displayName": "Surface White", "canonical": "#ffffff", "tonalRamp": ["#1b1d2b", "#33374a", "#4f546c", "#7a8099", "#a8adc4", "#cdd1e2", "#eef1f9", "#ffffff"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Landing and path-world hero titles. The only truly large type." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles and featured card titles." },
+      "title": { "displayName": "Title", "purpose": "Path card names, profile name, score values, panel headings." },
+      "body": { "displayName": "Body", "purpose": "Descriptions and paragraph copy; cap measure at 65-75ch." },
+      "label": { "displayName": "Label", "purpose": "Pills, tags, stat captions, meta, button text. The workhorse of the chrome." }
+    },
+    "shadows": [
+      { "name": "hover-lift", "value": "0 18px 40px rgba(24,32,90,.12)", "purpose": "Appears only on hover/focus of an interactive card or tile; explains the lift, not a rest state." },
+      { "name": "focus-ring-emerald", "value": "0 0 0 4px rgba(11,107,83,.18)", "purpose": "Focus-visible ring on the signature primary action and focused inputs." },
+      { "name": "input-focus-ring", "value": "0 0 0 4px rgba(11,107,83,.10)", "purpose": "Softer emerald ring on focused text inputs." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Ease-out-expo for hover lift and entrances; settles fast, no bounce." },
+      { "name": "duration-quick", "value": "150ms", "purpose": "Button press and small state feedback." },
+      { "name": "duration-base", "value": "220ms", "purpose": "Card hover lift, tile transitions." },
+      { "name": "reduced-motion", "value": "transition: none", "purpose": "All transform/transition motion is disabled under prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "760px" },
+      { "name": "md", "value": "900px" },
+      { "name": "lg", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The hero action of any screen (start, join, submit). Emerald light-to-deep gradient.",
+      "html": "<button class=\"ds-btn-primary\">ابدأ رحلتك الآن</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:46px; padding:0 22px; border:0; border-radius:14px; font-family:'Tajawal',system-ui,sans-serif; font-size:15px; font-weight:900; color:#fff; background:linear-gradient(135deg,#2d9f6f,#0B6B53); cursor:pointer; transition:transform 150ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { transform:translateY(-2px); background:linear-gradient(135deg,#3aad7f,#0a5f49); } .ds-btn-primary:active { transform:translateY(0); } .ds-btn-primary:focus-visible { outline:none; box-shadow:0 0 0 4px rgba(11,107,83,.18); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The calm secondary action. White fill, hairline border.",
+      "html": "<button class=\"ds-btn-ghost\">رجوع</button>",
+      "css": ".ds-btn-ghost { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:46px; padding:0 22px; border:1px solid #e7ebf6; border-radius:14px; font-family:'Tajawal',system-ui,sans-serif; font-size:15px; font-weight:900; color:#10173d; background:#fff; cursor:pointer; transition:transform 150ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { transform:translateY(-2px); } .ds-btn-ghost:focus-visible { outline:none; box-shadow:0 0 0 4px rgba(11,107,83,.18); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Standard form field with label above; emerald focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">البريد الإلكتروني</span><input class=\"ds-input\" type=\"email\" placeholder=\"name@example.com\" dir=\"rtl\" /></label>",
+      "css": ".ds-field { display:block; font-family:'Tajawal',system-ui,sans-serif; } .ds-field-label { display:block; font-weight:900; font-size:13px; color:#10173d; margin-bottom:7px; } .ds-input { width:100%; height:48px; padding:0 16px; border:1px solid #e7ebf6; border-radius:14px; background:#fbfcff; font-family:inherit; font-size:15px; font-weight:700; color:#10173d; } .ds-input:focus { outline:none; border-color:#0B6B53; background:#fff; box-shadow:0 0 0 4px rgba(11,107,83,.10); }"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Soft pill for category and preview tags.",
+      "html": "<span class=\"ds-chip\">معلومات عامة</span>",
+      "css": ".ds-chip { display:inline-flex; align-items:center; padding:6px 12px; border-radius:999px; background:#eef5ff; color:#25335f; font-family:'Tajawal',system-ui,sans-serif; font-size:12px; font-weight:800; line-height:1.2; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Saturated live/status badge. Solid fill, white text.",
+      "html": "<span class=\"ds-pill-live\"><span class=\"ds-pill-dot\"></span>متصل الآن</span>",
+      "css": ".ds-pill-live { display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:999px; background:#0B6B53; color:#fff; font-family:'Tajawal',system-ui,sans-serif; font-size:13px; font-weight:900; } .ds-pill-dot { width:8px; height:8px; border-radius:50%; background:#fff; }"
+    },
+    {
+      "name": "Standard Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White content panel, flat at rest, hairline border.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">أفضل اللاعبين</h3><p class=\"ds-card-body\">تابع ترتيبك وتنافس مع العائلة والأصدقاء.</p></article>",
+      "css": ".ds-card { background:#fff; border:1px solid #e7ebf6; border-radius:24px; padding:22px; font-family:'Tajawal',system-ui,sans-serif; } .ds-card-title { margin:0 0 8px; font-size:23px; font-weight:900; letter-spacing:-0.015em; color:#10173d; } .ds-card-body { margin:0; font-size:15px; font-weight:700; line-height:1.6; color:#66708c; }"
+    },
+    {
+      "name": "Path Tile",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Signature catalog tile: gradient identity, glass icon badge, category pill, action with arrow chip. Lifts on hover.",
+      "html": "<a class=\"ds-path\" href=\"#\"><span class=\"ds-path-top\"><span class=\"ds-path-tag\">مسار تفاعلي</span><span class=\"ds-path-icon\">🎮</span></span><span class=\"ds-path-copy\"><h3 class=\"ds-path-title\">الألعاب</h3><p class=\"ds-path-desc\">ألعاب سريعة وممتعة تختبر مهاراتك وذكاءك.</p></span><span class=\"ds-path-btn\">استكشف<span class=\"ds-path-arrow\">←</span></span></a>",
+      "css": ".ds-path { position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:14px; min-height:268px; padding:22px 20px 20px; border-radius:26px; text-decoration:none; color:#fff; border:1px solid rgba(255,255,255,.14); background:linear-gradient(145deg,#7838ff 0%,#b02cff 100%); transition:transform 220ms cubic-bezier(0.16,1,0.3,1); font-family:'Tajawal',system-ui,sans-serif; } .ds-path:hover { transform:translateY(-6px); filter:brightness(1.04); box-shadow:0 18px 40px rgba(24,32,90,.12); } .ds-path-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; } .ds-path-tag { padding:7px 12px; border-radius:999px; font-size:11px; font-weight:900; color:rgba(255,255,255,.95); background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.18); } .ds-path-icon { width:64px; height:64px; border-radius:20px; display:grid; place-items:center; font-size:34px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.22); } .ds-path-title { margin:0; font-size:23px; font-weight:900; letter-spacing:-0.015em; } .ds-path-desc { margin:10px 0 0; font-size:13px; font-weight:700; line-height:1.6; color:rgba(255,255,255,.88); } .ds-path-btn { align-self:flex-start; display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 18px; border-radius:14px; background:rgba(255,255,255,.96); color:#17204b; font-weight:900; font-size:14px; } .ds-path-arrow { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:9px; background:linear-gradient(135deg,#2d9f6f,#0B6B53); color:#fff; }"
+    },
+    {
+      "name": "Top Navigation Link",
+      "kind": "nav",
+      "refersTo": "button-ghost",
+      "description": "Pill-shaped nav link with active and hover states.",
+      "html": "<nav class=\"ds-nav\" dir=\"rtl\"><a class=\"ds-nav-link ds-nav-active\" href=\"#\">الرئيسية</a><a class=\"ds-nav-link\" href=\"#\">الألعاب</a><a class=\"ds-nav-link\" href=\"#\">الصدارة</a></nav>",
+      "css": ".ds-nav { display:flex; gap:8px; font-family:'Tajawal',system-ui,sans-serif; } .ds-nav-link { text-decoration:none; color:#17204b; font-weight:900; font-size:15px; padding:12px 16px; border-radius:15px; transition:background 200ms ease, color 200ms ease; } .ds-nav-link:hover { background:#eef7f2; color:#0B6B53; } .ds-nav-active { color:#0B6B53; border:2px solid rgba(11,107,83,.35); background:linear-gradient(180deg,#ffffff 0%,#eef7f2 100%); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Emerald Gathering",
+    "overview": "جمعتكم presents a calm Islamic green identity on a cream-green canvas: generous surfaces, roomy rounded corners, and readable Arabic in Tajawal. Play and discovery still happen in vivid path-tile color bursts, while the site chrome commits to emerald (#0B6B53) and deep forest (#042D24). Gold remains reserved for points and rewards. RTL-first, flat at rest, tactile on touch.",
+    "keyCharacteristics": [
+      "RTL Arabic-first, Tajawal set in heavy weights (700-900) as the default voice.",
+      "A calm cream-green canvas (#f5faf7) that lets rationed, saturated color do the talking.",
+      "Emerald signature (light #2d9f6f to deep #0B6B53) on brand and primary actions.",
+      "Flat at rest, tactile on touch: depth from gradient fills, generous radii, and press motion, not resting shadows.",
+      "Festive without flash: celebration is warm and social, never casino-bright."
+    ],
+    "rules": [
+      { "name": "The Earned-Gold Rule", "body": "Sunray Gold (#ffd13b) means points, rank, or reward. Never use it as decoration or a generic highlight; if gold appears, the user earned something.", "section": "colors" },
+      { "name": "The Rationed-Rainbow Rule", "body": "The full path spectrum lives on path and category tiles. Outside those tiles, a screen commits to Emerald plus neutrals and at most one supporting hue.", "section": "colors" },
+      { "name": "The Heavy-Hand Rule", "body": "UI chrome is never set below 700. Headings, names, buttons, and stats are 900; supporting copy is 700-800. Light and regular weights are not part of this system.", "section": "typography" },
+      { "name": "The Tight-Crown Rule", "body": "Large headings (Title and up) carry negative letter-spacing (-0.015em to -0.04em, growing with size). Big Tajawal tightens up to feel crafted, not stretched.", "section": "typography" },
+      { "name": "The Flat-At-Rest Rule", "body": "A surface sitting still casts no shadow. If you see a resting drop shadow on a card, remove it and let the hairline and tonal step do the work. Shadows are earned by hover, focus, or press.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build RTL-first. dir=rtl, logical properties, and Arabic copy are the native state, never an afterthought.",
+      "Do set UI chrome in Tajawal at 700-900. Headings, names, buttons, and stats are 900; supporting copy is 700-800 (The Heavy-Hand Rule).",
+      "Do make Emerald (#0B6B53, light-to-deep green gradient) the single signature for brand and primary actions. One clear yes per screen.",
+      "Do keep surfaces flat at rest and reserve depth for hover, focus, and press (The Flat-At-Rest Rule).",
+      "Do reserve Sunray Gold (#ffd13b) for points, rank, and reward (The Earned-Gold Rule).",
+      "Do confine the full path spectrum to path and category tiles; commit other screens to emerald plus neutrals and at most one supporting hue (The Rationed-Rainbow Rule).",
+      "Do give comfortably large tap targets (44px+), strong text contrast, and honor prefers-reduced-motion on every celebratory animation."
+    ],
+    "donts": [
+      "Don't drift toward corporate or enterprise SaaS: no navy-and-gray dashboards, sterile chrome, or business solemnity.",
+      "Don't go childish or babyish: no cartoon mascots, toy-store palettes, or juvenile styling.",
+      "Don't borrow casino or gambling cues: no neon-on-black, slot-machine flash, or predatory shine.",
+      "Don't clutter or overstimulate: do not stack gradients, emoji, and competing elements on one surface.",
+      "Don't restore resting drop shadows on cards. Use the hairline border and the white-vs-mist tonal step.",
+      "Don't use a colored border-left/border-right stripe (>1px) as an accent on cards, rows, or alerts.",
+      "Don't use gradient-filled text (background-clip: text). Emphasis comes from weight and size; color from solid fills.",
+      "Don't set Arabic UI text below 700 weight; thin Tajawal reads as timid and breaks the voice."
+    ]
+  }
+}

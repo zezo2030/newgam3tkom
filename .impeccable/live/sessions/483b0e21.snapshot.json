@@ -1,0 +1,23 @@
+{
+  "id": "483b0e21",
+  "phase": "variants_ready",
+  "pageUrl": "/path/games",
+  "sourceFile": "resources/views/path.blade.php",
+  "expectedVariants": 3,
+  "arrivedVariants": 3,
+  "visibleVariant": 1,
+  "paramValues": {
+    "density": "comfortable",
+    "dividers": true
+  },
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 3,
+  "activeOwner": "8f10e3f5",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [],
+  "updatedAt": "2026-05-31T22:48:09.608Z"
+}

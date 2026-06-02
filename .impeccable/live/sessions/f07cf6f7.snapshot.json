@@ -1,0 +1,40 @@
+{
+  "id": "f07cf6f7",
+  "phase": "variants_ready",
+  "pageUrl": "/",
+  "sourceFile": "resources/views/home.blade.php",
+  "expectedVariants": 3,
+  "arrivedVariants": 0,
+  "visibleVariant": 3,
+  "paramValues": {
+    "tilt": 1,
+    "tape": true
+  },
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 12,
+  "activeOwner": "da5a00c2",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "annotationArtifacts": [],
+  "diagnostics": [
+    {
+      "error": "stale_checkpoint_ignored",
+      "revision": 1
+    },
+    {
+      "error": "stale_checkpoint_ignored",
+      "revision": 2
+    },
+    {
+      "error": "stale_checkpoint_ignored",
+      "revision": 3
+    },
+    {
+      "error": "stale_checkpoint_ignored",
+      "revision": 4
+    }
+  ],
+  "updatedAt": "2026-05-31T20:48:14.179Z"
+}
