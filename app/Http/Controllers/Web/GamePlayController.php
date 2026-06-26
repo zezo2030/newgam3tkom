@@ -11,10 +11,12 @@ class GamePlayController extends Controller
 {
     public function show(int $id): View
     {
-        $game = Game::with([
-            'questions' => fn ($q) => $q->orderBy('sort_order'),
-            'category.path',
-        ])->findOrFail($id);
+        // اللعبة المعطّلة تختفي تماماً — حتى عبر الرابط المباشر.
+        $game = Game::where('is_published', true)
+            ->with([
+                'questions' => fn ($q) => $q->orderBy('sort_order'),
+                'category.path',
+            ])->findOrFail($id);
 
         $navPaths = Path::orderBy('sort_order')->get();
 

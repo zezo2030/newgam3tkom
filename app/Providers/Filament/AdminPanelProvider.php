@@ -40,6 +40,7 @@ class AdminPanelProvider extends PanelProvider
                 'danger' => Color::Rose,
             ])
             ->viteTheme('resources/css/filament/admin/theme.css')
+            ->spa()
             ->sidebarCollapsibleOnDesktop()
             ->sidebarWidth('17rem')
             ->maxContentWidth(MaxWidth::Full)

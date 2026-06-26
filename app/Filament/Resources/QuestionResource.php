@@ -3,9 +3,12 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\QuestionResource\Pages;
+use App\Models\Game;
 use App\Models\Question;
+use App\Support\NumberOrderingQuestion;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -44,26 +47,55 @@ class QuestionResource extends Resource
                 )
                 ->searchable()
                 ->preload()
+                ->live()
                 ->required(),
+
+            Forms\Components\Section::make('جولة ترتيب الأرقام')
+                ->description('أدخل الأرقام بالترتيب الذي سيظهر للاعب. سيتم إنشاء الترتيب الصحيح والاختيارات تلقائيًا.')
+                ->schema([
+                    Forms\Components\Repeater::make('ordering_numbers')
+                        ->simple(
+                            Forms\Components\TextInput::make('value')
+                                ->label('رقم')
+                                ->numeric()
+                                ->required(),
+                        )
+                        ->label('الأرقام المعروضة للاعب')
+                        ->addActionLabel('إضافة رقم')
+                        ->minItems(2)
+                        ->defaultItems(4)
+                        ->afterStateHydrated(function (Forms\Components\Repeater $component, ?Question $record): void {
+                            if (! $record || ! NumberOrderingQuestion::isGameTitle($record->game?->title)) {
+                                return;
+                            }
+
+                            $component->state(NumberOrderingQuestion::numbersFromText($record->text));
+                        }),
+                ])
+                ->visible(fn (Get $get): bool => static::isNumberOrderingGameId($get('game_id')))
+                ->columnSpanFull(),
 
             Forms\Components\Textarea::make('text')
                 ->label('نص السؤال')
-                ->required()
-                ->rows(3),
+                ->required(fn (Get $get): bool => ! static::isNumberOrderingGameId($get('game_id')))
+                ->rows(3)
+                ->visible(fn (Get $get): bool => ! static::isNumberOrderingGameId($get('game_id'))),
 
             Forms\Components\Repeater::make('options')
                 ->simple(Forms\Components\TextInput::make('value')->required())
                 ->label('الخيارات')
                 ->addActionLabel('إضافة خيار')
                 ->minItems(2)
-                ->defaultItems(4),
+                ->defaultItems(4)
+                ->visible(fn (Get $get): bool => ! static::isNumberOrderingGameId($get('game_id'))),
 
             Forms\Components\TextInput::make('correct_index')
                 ->label('رقم الإجابة الصحيحة (يبدأ من 0)')
                 ->numeric()
                 ->minValue(0)
-                ->required()
-                ->helperText('0 = الخيار الأول، 1 = الثاني، إلخ'),
+                ->required(fn (Get $get): bool => ! static::isNumberOrderingGameId($get('game_id')))
+                ->helperText('0 = الخيار الأول، 1 = الثاني، إلخ')
+                ->visible(fn (Get $get): bool => ! static::isNumberOrderingGameId($get('game_id'))),
 
             Forms\Components\Grid::make(2)->schema([
                 Forms\Components\TextInput::make('points')
@@ -117,7 +149,38 @@ class QuestionResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
+            ->with('game.category.path')
             ->whereHas('game.category.path', fn (Builder $query) => $query->where('slug', static::$pathSlug));
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    public static function prepareFormData(array $data): array
+    {
+        if (! static::isNumberOrderingGameId($data['game_id'] ?? null)) {
+            unset($data['ordering_numbers']);
+
+            return $data;
+        }
+
+        $payload = NumberOrderingQuestion::payload($data['ordering_numbers'] ?? []);
+
+        unset($data['ordering_numbers']);
+
+        return array_merge($data, $payload);
+    }
+
+    public static function isNumberOrderingGameId(mixed $gameId): bool
+    {
+        if (! $gameId) {
+            return false;
+        }
+
+        return NumberOrderingQuestion::isGameTitle(
+            Game::query()->whereKey($gameId)->value('title'),
+        );
     }
 
     public static function getPages(): array

@@ -17,7 +17,10 @@ class GameController extends Controller
     public function show(int $id): JsonResponse
     {
         // Verify game exists before caching (to return 404 correctly).
-        $game = Game::with(['questions' => fn ($q) => $q->orderBy('sort_order')])->findOrFail($id);
+        // Disabled games are hidden completely from the public API.
+        $game = Game::where('is_published', true)
+            ->with(['questions' => fn ($q) => $q->orderBy('sort_order')])
+            ->findOrFail($id);
 
         $v = Cache::get('catalog.version', 1);
         $data = Cache::remember("catalog.v{$v}.game.{$id}", self::TTL, function () use ($game) {

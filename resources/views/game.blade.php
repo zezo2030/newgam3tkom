@@ -143,6 +143,110 @@
     color: var(--coral-deep);
 }
 
+/* Number ordering game */
+.play-area--ordering {
+    padding: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 16% 16%, rgba(255, 209, 59, .22), transparent 24%),
+        linear-gradient(145deg, #ffffff 0%, #eef7f2 100%);
+}
+.ordering-shell { padding: clamp(18px, 4vw, 34px); }
+.ordering-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.ordering-timer {
+    min-width: 48px;
+    height: 48px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--coral-deep);
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 12px 24px rgba(4,45,36,.18);
+}
+.ordering-stage { display: grid; gap: 22px; }
+.ordering-kicker {
+    margin: 0 0 8px;
+    color: var(--coral);
+    font-size: .88rem;
+    font-weight: 900;
+}
+.ordering-title {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(1.35rem, 4.4vw, 2.05rem);
+    font-weight: 900;
+    line-height: 1.22;
+}
+.ordering-rail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+.ordering-tile {
+    position: relative;
+    min-height: 96px;
+    display: grid;
+    place-items: center;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid rgba(11,107,83,.18);
+    border-radius: 18px;
+    background: #fff;
+    color: var(--coral-deep);
+    font-family: inherit;
+    cursor: grab;
+    box-shadow: 0 10px 22px rgba(4,45,36,.08);
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.ordering-tile:hover,
+.ordering-tile.is-selected {
+    transform: translateY(-3px);
+    border-color: rgba(11,107,83,.45);
+    background: #f8fffb;
+    box-shadow: 0 16px 30px rgba(4,45,36,.13);
+}
+.ordering-tile:active { cursor: grabbing; transform: translateY(-1px); }
+.ordering-tile:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(11,107,83,.18), 0 16px 30px rgba(4,45,36,.13);
+}
+.ordering-tile-index {
+    width: 28px;
+    height: 28px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eef7f2;
+    color: var(--coral);
+    font-size: .8rem;
+    font-weight: 900;
+}
+.ordering-tile strong {
+    font-size: clamp(1.55rem, 6vw, 2.35rem);
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.ordering-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.ordering-actions .btn { min-height: 48px; }
+@media (max-width: 680px) {
+    .ordering-actions .btn { flex: 1 1 100%; }
+}
+
 .timer {
     margin-top: 18px;
     font-size: 1.05rem;
@@ -164,10 +268,9 @@
 .score {
     font-size: 3rem;
     font-weight: 900;
-    background: linear-gradient(135deg, var(--coral), var(--amber));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--coral-deep);
+    direction: ltr;
+    unicode-bidi: isolate;
     margin-bottom: 8px;
 }
 .points-earned {
@@ -193,6 +296,17 @@
     margin-bottom: 6px;
     text-align: right;
 }
+.ordering-result-note {
+    width: min(100%, 520px);
+    margin: 18px auto 16px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: #eef7f2;
+    color: var(--coral-deep);
+    font-size: .98rem;
+    font-weight: 900;
+    line-height: 1.6;
+}
 </style>
 @endpush
 
@@ -211,7 +325,9 @@
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const questions = {!! json_encode($questionsPayload, JSON_UNESCAPED_UNICODE) !!};
-        PLAY.init({{ $game->id }}, questions);
+        PLAY.init({{ $game->id }}, questions, {
+            title: {!! json_encode($game->title, JSON_UNESCAPED_UNICODE) !!}
+        });
     });
 </script>
 @endpush
